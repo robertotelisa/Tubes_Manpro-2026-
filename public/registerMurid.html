@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daftar sebagai Murid | EduCapy</title>
+
+    <link rel="icon" href="logo/EduCapy.png" type="image/png">
+
+    <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* =========================================
+           1. CSS VARIABLES (Tema Warna EduCapy)
+           ========================================= */
+        :root {
+            --bg-color: #FAFAFA;
+            --primary-color: #005DA7;
+            /* Biru Utama */
+            --primary-hover: #004a86;
+            --text-dark: #000000;
+            --text-muted: #555555;
+            --border-color: #E2E8F0;
+            --input-bg: #FFFFFF;
+            --gradient-primary: linear-gradient(135deg, #00C6FF 0%, #005DA7 100%);
+            --shadow-card: 0 10px 25px -5px rgba(0, 0, 0, 0.05);
+        }
+
+        /* =========================================
+           2. RESET & LAYOUT DASAR (Flexbox)
+           ========================================= */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Lexend', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-dark);
+            /* Flexbox untuk menengahkan kontainer di tengah layar */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 2rem 1rem;
+        }
+
+        /* =========================================
+           3. KOMPONEN UI (Card & Form)
+           ========================================= */
+        /* Kotak Putih Utama */
+        .auth-card {
+            background: #FFFFFF;
+            width: 100%;
+            max-width: 650px;
+            /* Sedikit lebih lebar untuk Grid 2 kolom */
+            padding: 3rem;
+            border-radius: 20px;
+            box-shadow: var(--shadow-card);
+            border: 1px solid rgba(0, 0, 0, 0.03);
+        }
+
+        .auth-header {
+            text-align: center;
+            margin-bottom: 2.5rem;
+        }
+
+        .auth-header h1 {
+            font-size: 2rem;
+            font-weight: 700;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 0.5rem;
+        }
+
+        .auth-header p {
+            color: var(--text-muted);
+            font-size: 1rem;
+        }
+
+        /* Menggunakan CSS Grid untuk menyusun inputan berdampingan */
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            /* Membagi jadi 2 kolom sama besar */
+            gap: 1.5rem;
+        }
+
+        /* Class untuk input yang memakan 2 kolom penuh (seperti Alamat) */
+        .full-width {
+            grid-column: 1 / -1;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        label {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 0.85rem 1.2rem;
+            font-size: 0.95rem;
+            background-color: var(--input-bg);
+            border: 1.5px solid var(--border-color);
+            border-radius: 12px;
+            outline: none;
+            transition: all 0.3s ease;
+        }
+
+        .form-control:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(0, 93, 167, 0.1);
+            /* Efek glow biru saat aktif */
+        }
+
+        textarea.form-control {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        /* Wadah khusus untuk password agar bisa menaruh tombol "Show" */
+        .password-container {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .btn-toggle-pass {
+            position: absolute;
+            right: 15px;
+            background: none;
+            border: none;
+            color: var(--primary-color);
+            font-weight: 600;
+            cursor: pointer;
+            font-size: 0.85rem;
+        }
+
+        /* Tombol Submit */
+        .btn-submit {
+            width: 100%;
+            background: var(--gradient-primary);
+            color: #FFFFFF;
+            padding: 1rem;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 2rem;
+            transition: all 0.3s ease;
+        }
+
+        .btn-submit:hover {
+            background: var(--primary-hover);
+            transform: translateY(-2px);
+        }
+
+        .auth-footer {
+            text-align: center;
+            margin-top: 1.5rem;
+            font-size: 0.95rem;
+            color: var(--text-muted);
+        }
+
+        .auth-footer a {
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        /* Styling untuk Popup Notifikasi (Toast) */
+        .toast-popup {
+            visibility: hidden;
+            min-width: 300px;
+            background-color: #EF4444;
+            /* Merah untuk error */
+            color: #fff;
+            text-align: center;
+            border-radius: 10px;
+            padding: 16px;
+            position: fixed;
+            z-index: 1000;
+            left: 50%;
+            transform: translateX(-50%);
+            bottom: 30px;
+            font-size: 0.95rem;
+            font-weight: 500;
+            box-shadow: 0 10px 15px -3px rgba(239, 68, 68, 0.3);
+            opacity: 0;
+            transition: opacity 0.3s, bottom 0.3s;
+        }
+
+        .toast-popup.show {
+            visibility: visible;
+            opacity: 1;
+            bottom: 50px;
+            /* Efek melayang naik */
+        }
+
+        /* Jika sukses warnanya hijau */
+        .toast-popup.success {
+            background-color: #10B981;
+            box-shadow: 0 10px 15px -3px rgba(16, 185, 129, 0.3);
+        }
+
+        /* Tombol Kembali */
+        .btn-back {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem; /* Memberi jarak dengan judul */
+            transition: color 0.2s ease, transform 0.2s ease;
+        }
+
+        .btn-back:hover {
+            color: var(--primary-color);
+            transform: translateX(-4px); /* Efek geser ke kiri sedikit saat di-hover */
+        }
+
+        /* =========================================
+           4. RESPONSIVITAS (Mobile Friendly)
+           ========================================= */
+        @media (max-width: 600px) {
+            .form-grid {
+                grid-template-columns: 1fr;
+                /* Berubah jadi 1 kolom di HP */
+            }
+
+            .auth-card {
+                padding: 2rem 1.5rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="auth-card">
+        
+        <a href="/" class="btn-back">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="19" y1="12" x2="5" y2="12"></line>
+                <polyline points="12 19 5 12 12 5"></polyline>
+            </svg>
+            Kembali
+        </a>
+
+        <div class="auth-header">
+            <h1>Cari Guru Sekarang</h1>
+            <p>Mulai perjalanan belajarmu dan raih prestasi yang lebih baik.</p>
+        </div>
+
+        <form id="registrationForm">
+
+            <div class="form-grid">
+
+                <div class="form-group">
+                    <label for="fullName">Nama Lengkap</label>
+                    <input class="form-control" type="text" id="fullName" name="Nama"
+                        placeholder="Cth: Alessandro Wisnu" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="nip">NISN</label>
+                    <input class="form-control" type="text" id="nisn" name="NISN" placeholder="Masukkan NISN Kamu"
+                        required>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Alamat Email</label>
+                    <input class="form-control" type="email" id="email" name="email" placeholder="contoh@email.com"
+                        required>
+                </div>
+
+                <div class="form-group">
+                    <label for="phone">Nomor Telepon / WA</label>
+                    <input class="form-control" type="tel" id="phone" name="NoTelp" placeholder="Cth: 08123456789"
+                        required>
+                </div>
+
+                <div class="form-group full-width">
+                    <label for="passwordField">Buat Password</label>
+                    <div class="password-container">
+                        <input class="form-control" type="password" id="passwordField" name="passwordEmail"
+                            placeholder="Minimal 6 karakter" required>
+                        <button type="button" id="passwordToggle" class="btn-toggle-pass">Show</button>
+                    </div>
+                </div>
+
+                <div class="form-group full-width">
+                    <label for="alamat">Alamat Lengkap</label>
+                    <textarea class="form-control" id="alamat" name="Alamat"
+                        placeholder="Nama jalan, RT/RW, Kecamatan, Kota" required></textarea>
+                </div>
+
+            </div>
+
+            <button type="submit" class="btn-submit">Daftar Sekarang</button>
+
+        </form>
+
+        <div class="auth-footer">
+            Sudah terdaftar sebagai murid? <a href="/login.html">Masuk di sini</a>
+        </div>
+
+    </div>
+
+    <script>
+        // Logika Show/Hide Password
+        const passwordField = document.getElementById("passwordField");
+        const passwordToggle = document.getElementById("passwordToggle");
+
+        passwordToggle.addEventListener("click", () => {
+            const isHidden = passwordField.type === "password";
+            passwordField.type = isHidden ? "text" : "password";
+            passwordToggle.textContent = isHidden ? "Hide" : "Show";
+        });
+
+        // Fungsi untuk memunculkan Popup Notification
+        function showToast(message, isSuccess = false) {
+            const toast = document.getElementById("toastNotification");
+            toast.textContent = message;
+
+            if (isSuccess) toast.classList.add('success');
+            else toast.classList.remove('success');
+
+            toast.classList.add("show");
+
+            // Hilangkan popup otomatis setelah 4 detik
+            setTimeout(() => {
+                toast.classList.remove("show");
+            }, 4000);
+        }
+
+        // Logika Fetch API (Asynchronous Submit)
+        document.getElementById('registrationForm').addEventListener('submit', async function (e) {
+            e.preventDefault(); // Mencegah form memuat ulang halaman
+
+            // 1. Kumpulkan data dari form
+            const formData = {
+                Nama: document.getElementById('fullName').value,
+                NISN: document.getElementById('nisn').value,
+                email: document.getElementById('email').value,
+                passwordEmail: document.getElementById('passwordField').value,
+                NoTelp: document.getElementById('phone').value,
+                Alamat: document.getElementById('alamat').value,
+            };
+
+            try {
+                // 2. Kirim data ke backend menggunakan Fetch API
+                const response = await fetch('/auth/register/murid', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(formData)
+                });
+
+                // 3. Baca balasan (response) dari backend
+                const result = await response.json();
+
+                if (!result.success) {
+                    // Jika gagal (Email/NIP sudah ada, dll), munculkan popup
+                    showToast(result.message, false);
+                } else {
+                    // Jika sukses, simpan nama untuk sapaan dan pindah halaman
+                    showToast("Pendaftaran berhasil! Mengalihkan...", true);
+
+                    // 1. Bersihkan sisa akun lama
+                    localStorage.clear();
+                    
+                    // 2. SIMPAN ID MURID BARU (INI YANG BIKIN PROFIL MUNCUL)
+                    localStorage.setItem('userId', result.data.idMurid); 
+                    
+                    // 3. Simpan nama dengan kunci yang benar (sesuai homeGuru.html)
+                    localStorage.setItem('userName', result.data.Nama); 
+
+                    // 4. Simpan role Murid
+                    localStorage.setItem('userRole', 'murid');
+
+                    setTimeout(() => {
+                        window.location.href = result.redirect;
+                    }, 1500);
+                }
+            } catch (error) {
+                showToast("Terjadi kesalahan sistem. Silakan coba lagi.", false);
+                console.error("Error:", error);
+            }
+        });
+    </script>
+
+    <div id="toastNotification" class="toast-popup">Ini adalah pesan notifikasi</div>
+</body>
+
+</html>
