@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduCapy</title>
+
+    <link rel="icon" href="logo/EduCapy.png" type="image/png">
+
+    <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* =========================================
+           1. CSS VARIABLES & RESET (Figma Design Tokens)
+           ========================================= */
+        :root {
+            /* Warna elegan dan minimalis */
+            /* warna bg utama web */
+            --bg-color: #FAFAFA;
+            /* Off-white untuk mengurangi eye-strain */
+
+            /* warna teks utama */
+            --text-dark: #1E293B;
+            /* Slate 800 - Lebih lembut dari hitam murni */
+
+            /* warna teks sekunder */
+            --text-muted: #64748B;
+
+            /* warna gradien untuk tombol utama dan logo */
+            --gradient-primary: linear-gradient(135deg, #00C6FF 0%, #005DA7 100%);
+            --shadow-sm: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+            /* Smooth scrolling untuk navigasi antar bagian */
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            /* Ini yang membuat teksnya menyerap warna gradien */
+        }
+
+        /* Styling untuk gambar logo */
+        .logo-img {
+            height: 45px;
+            /* Atur tinggi gambar, lebarnya akan menyesuaikan otomatis */
+            width: auto;
+            object-fit: contain;
+            /* Memastikan gambar tidak gepeng */
+        }
+
+        /* Styling untuk teks di sebelah gambar */
+        .logo-text {
+            font-size: 1.5rem;
+            font-weight: 700;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            /* Ini yang membuat teksnya menyerap warna gradien */
+        }
+
+        body {
+            font-family: 'Lexend', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* =========================================
+           2. TYPOGRAPHY & BUTTONS (Komponen UI)
+           ========================================= */
+        h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 1rem;
+        }
+
+        h2 {
+            font-size: 2.5rem;
+            font-weight: 600;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        h3 {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        p {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+        }
+
+        .btn-primary {
+            display: inline-block;
+            background: var(--gradient-primary);
+            color: white;
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            font-weight: 500;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            /* Transisi halus untuk hover */
+            border: none;
+            cursor: pointer;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            /* Efek melayang */
+            box-shadow: var(--shadow-md);
+        }
+
+        /* =========================================
+           3. HEADER & NAVIGATION
+           ========================================= */
+        header {
+            position: fixed;
+            /* Sticky navbar */
+            top: 0;
+            width: 100%;
+            padding: 1.5rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            background: rgba(250, 250, 250, 0.8);
+            backdrop-filter: blur(12px);
+            /* Efek glassmorphism/blur */
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 2rem;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        nav a:hover {
+            color: #4F46E5;
+        }
+
+        /* =========================================
+           4. SECTIONS LAYOUT (Flexbox & Grid)
+           ========================================= */
+        section {
+            padding: 6rem 5%;
+        }
+
+        /* White space yang lega antar section */
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto;
+            padding-top: 8rem;
+        }
+
+        /* Features Section */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .feature-card {
+            background: white;
+            padding: 2.5rem 2rem;
+            border-radius: 20px;
+            box-shadow: var(--shadow-sm);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            text-align: left;
+            border: 1px solid rgba(0, 0, 0, 0.02);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .feature-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        /* Mapel Section */
+        .mapel-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .mapel-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 15px;
+            text-align: center;
+            font-weight: 500;
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            transition: background 0.3s ease, color 0.3s ease;
+        }
+
+        .mapel-card:hover {
+            background: var(--gradient-primary);
+            color: white;
+        }
+
+        /* Footer */
+        footer {
+            background: white;
+            padding: 3rem 5%;
+            text-align: center;
+            border-top: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        /* =========================================
+           5. ANIMATIONS (Micro-interactions)
+           ========================================= */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* =========================================
+           6. RESPONSIVE DESIGN (Mobile Friendly)
+           ========================================= */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.5rem;
+            }
+
+            nav ul {
+                display: none;
+            }
+
+            /* Simple hide nav on mobile untuk saat ini */
+            .hero {
+                padding-top: 6rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="logo-container" style="display: flex; align-items: center; gap: 10px;">
+            <img src="logo/EduCapy.png" alt="Logo EduCapy" class="logo-img">
+            <span class="logo-text">EduCapy</span>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="#beranda">Beranda</a></li>
+                <li><a href="#keunggulan">Keunggulan</a></li>
+                <li><a href="#mapel">Mata Pelajaran</a></li>
+            </ul>
+        </nav>
+        <a href="/login.html" class="btn-primary" style="padding: 0.6rem 1.5rem; font-size: 0.9rem;">Masuk</a>
+    </header>
+
+    <section id="beranda" class="hero fade-in">
+        <h1>Belajar Lebih Pintar, Bukan Lebih Keras.</h1>
+        <p>Temukan tutor privat berkualitas dengan pendekatan modern yang disesuaikan dengan gaya belajar anak Anda.
+            Fleksibel, transparan, dan terpercaya.</p>
+
+        <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+            <a href="/registerMurid.html" class="btn-primary">Cari Guru Sekarang</a>
+            <a href="/registerGuru.html" class="btn-primary"
+                style="background: white; color: var(--text-dark); border: 1px solid #E2E8F0;">Gabung Jadi Guru</a>
+        </div>
+    </section>
+
+    <section id="keunggulan">
+        <h2 class="fade-in">Kenapa Memilih EduCapy?</h2>
+        <div class="features-grid">
+
+            <div class="feature-card fade-in">
+                <div class="feature-icon">🎯</div>
+                <h3>Personalized Learning</h3>
+                <p>Materi dan kecepatan belajar disesuaikan sepenuhnya dengan kemampuan dan target spesifik setiap
+                    siswa.</p>
+            </div>
+
+            <div class="feature-card fade-in">
+                <div class="feature-icon">📅</div>
+                <h3>Jadwal Fleksibel</h3>
+                <p>Atur jadwal les kapan saja. Sistem real-time kami memastikan ketersediaan guru sesuai waktu Anda.</p>
+            </div>
+
+            <div class="feature-card fade-in">
+                <div class="feature-icon">⭐</div>
+                <h3>Tutor Terkurasi</h3>
+                <p>Hanya tutor dengan kualifikasi terbaik dan passion mengajar tinggi yang bergabung di platform kami.
+                </p>
+            </div>
+
+        </div>
+    </section>
+
+    <section id="mapel" style="background: white;">
+        <h2 class="fade-in">Mata Pelajaran Pilihan</h2>
+        <div id="mapel-grid" class="mapel-grid fade-in">
+            <p style="text-align: center; grid-column: 1/-1; color: var(--text-muted);">Memuat mata pelajaran pilihan...
+            </p>
+        </div>
+    </section>
+
+    <footer>
+        <div class="logo-container" style="display: inline-flex; align-items: center; gap: 10px;">
+            <img src="logo/EduCapy.png" alt="Logo EduCapy" class="logo-img">
+            <span class="logo-text">EduCapy</span>
+        </div>
+        
+        <p style="margin-bottom: 0;">© 2026 EduCapy. Memberdayakan masa depan pendidikan.</p>
+    </footer>
+
+    <script>
+        // Logika untuk mendeteksi elemen saat di-scroll (Intersection Observer)
+        // Jika elemen masuk ke layar, kita tambahkan class 'visible' untuk memicu animasi CSS
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.15 // Animasi mulai saat 15% elemen terlihat
+        };
+
+        const observer = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    observer.unobserve(entry.target); // Hanya animasi 1x saat pertama dilihat
+                }
+            });
+        }, observerOptions);
+
+        // Pilih semua elemen dengan class 'fade-in' dan pantau pergerakannya
+        document.querySelectorAll('.fade-in').forEach(element => {
+            observer.observe(element);
+        });
+
+        // ===================================================
+        // LOGIKA MENGAMBIL DATA MAPEL DARI DATABASE (BACKEND)
+        // ===================================================
+
+        async function fetchMataPelajaran() {
+            const gridContainer = document.getElementById('mapel-grid');
+
+            try {
+                // 1. Ambil data dari endpoint API yang ada di server.js
+                const response = await fetch('/api/mapel');
+
+                // 2. Ubah response menjadi array of object JSON
+                const data = await response.json();
+
+                // 3. Bersihkan teks "Memuat program pilihan..."
+                gridContainer.innerHTML = '';
+
+                // Jika data kosong di database
+                if (data.length === 0) {
+                    gridContainer.innerHTML = '<p style="text-align: center; grid-column: 1/-1;">Belum ada program yang tersedia saat ini.</p>';
+                    return;
+                }
+
+                // 4. Lakukan looping untuk setiap baris data mapel dari database
+                data.forEach(item => {
+                    /* ⚠️ CATATAN PENTING UNTUK KAMU:
+                       Periksa file 'cekMapel.sql' milikmu untuk melihat nama kolom pastinya.
+                       Jika nama kolom di database adalah 'Nama_Mapel', maka ganti 'item.NamaMapel' 
+                       di bawah menjadi 'item.Nama_Mapel' (bersifat case-sensitive).
+                    */
+                    const namaMataPelajaran = item.Nama_Mapel;
+
+                    // 5. Buat element div baru untuk kartu program
+                    const card = document.createElement('div');
+                    card.className = 'mapel-card';
+                    card.textContent = namaMataPelajaran;
+
+                    // 6. Masukkan kartu yang baru dibuat ke dalam container grid di HTML
+                    gridContainer.appendChild(card);
+                });
+
+            } catch (error) {
+                console.error('Waduh, gagal memuat data mapel:', error);
+                gridContainer.innerHTML = '<p style="text-align: center; grid-column: 1/-1; color: red;">Gagal memuat program. Silakan coba segarkan halaman.</p>';
+            }
+        }
+
+        // Jalankan fungsi fetchMataPelajaran ketika seluruh struktur halaman selesai dimuat
+        document.addEventListener('DOMContentLoaded', () => {
+            fetchMataPelajaran();
+        });
+    </script>
+</body>
+
+</html>
