@@ -11,9 +11,6 @@
     <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
     <style>
-        /* =========================================
-           1. CSS VARIABLES & RESET (Figma Design Tokens)
-           ========================================= */
         :root {
             /* Warna elegan dan minimalis */
             /* warna bg utama web */
@@ -76,11 +73,7 @@
             line-height: 1.6;
             overflow-x: hidden;
         }
-
-        /* =========================================
-           2. TYPOGRAPHY & BUTTONS (Komponen UI)
-           ========================================= */
-        h1 {
+      h1 {
             font-size: 3.5rem;
             font-weight: 700;
             line-height: 1.2;
@@ -126,11 +119,7 @@
             /* Efek melayang */
             box-shadow: var(--shadow-md);
         }
-
-        /* =========================================
-           3. HEADER & NAVIGATION
-           ========================================= */
-        header {
+      header {
             position: fixed;
             /* Sticky navbar */
             top: 0;
@@ -162,11 +151,7 @@
         nav a:hover {
             color: #4F46E5;
         }
-
-        /* =========================================
-           4. SECTIONS LAYOUT (Flexbox & Grid)
-           ========================================= */
-        section {
+      section {
             padding: 6rem 5%;
         }
 
@@ -242,11 +227,7 @@
             text-align: center;
             border-top: 1px solid rgba(0, 0, 0, 0.05);
         }
-
-        /* =========================================
-           5. ANIMATIONS (Micro-interactions)
-           ========================================= */
-        .fade-in {
+      .fade-in {
             opacity: 0;
             transform: translateY(30px);
             transition: opacity 0.8s ease-out, transform 0.8s ease-out;
@@ -256,11 +237,7 @@
             opacity: 1;
             transform: translateY(0);
         }
-
-        /* =========================================
-           6. RESPONSIVE DESIGN (Mobile Friendly)
-           ========================================= */
-        @media (max-width: 768px) {
+      @media (max-width: 768px) {
             h1 {
                 font-size: 2.5rem;
             }

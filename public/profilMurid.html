@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profil Saya | EduCapy</title>
+    <link rel="icon" href="logo/EduCapy.png" type="image/png">
+    <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #FAFAFA;
+            --surface: #FFFFFF;
+            --primary-color: #005DA7;
+            --primary-hover: #004a86;
+            --text-dark: #000000;
+            --text-muted: #64748B;
+            --border-color: #E2E8F0;
+            --gradient-primary: linear-gradient(135deg, #00C6FF 0%, #005DA7 100%);
+            --shadow-card: 0 10px 25px -5px rgba(0, 0, 0, 0.05);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Lexend', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-dark);
+            display: flex;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        .logo-text {
+            font-size: 1.5rem;
+            font-weight: 700;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .sidebar {
+            width: 260px;
+            flex-shrink: 0;
+            background-color: var(--surface);
+            border-right: 1px solid var(--border-color);
+            padding: 2.5rem 1.5rem;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: 3rem;
+            padding-left: 10px;
+        }
+
+        .brand img {
+            width: 36px;
+            height: auto;
+        }
+
+        .nav-menu {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .nav-item {
+            text-decoration: none;
+            color: var(--text-muted);
+            font-weight: 500;
+            padding: 12px 16px;
+            border-radius: 12px;
+            transition: all 0.2s ease;
+        }
+
+        .nav-item:hover {
+            background-color: #57b9fa3f;
+            color: var(--primary-hover);
+        }
+
+        .nav-item.active {
+            background-color: #57b9fa3f;
+            color: var(--primary-color);
+            font-weight: 600;
+        }
+
+        .logout {
+            margin-top: auto;
+            color: #EF4444;
+            font-weight: 600;
+        }
+
+        .logout:hover {
+            background-color: #FEF2F2;
+            color: #DC2626;
+        }
+
+        .main-content {
+            flex: 1;
+            padding: 3rem 4rem;
+            overflow-y: auto;
+        }
+
+        .profile-container {
+            max-width: 100%;
+            margin-top: 1rem;
+        }
+
+        /* Banner Biru Atas */
+        .profile-banner {
+            background: var(--gradient-primary);
+            border-radius: 20px;
+            padding: 2.5rem 3rem;
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+            box-shadow: 0 10px 20px rgba(0, 93, 167, 0.15);
+            margin-bottom: 2rem;
+            color: white;
+        }
+
+        .profile-avatar {
+            width: 120px;
+            height: 120px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary-color);
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .profile-header-info h1 {
+            font-size: 2.8rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            letter-spacing: -0.5px;
+        }
+
+        .role-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            backdrop-filter: blur(4px);
+        }
+
+        /* List Data Informasi */
+        .info-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .info-card {
+            background: var(--surface);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 1.2rem 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .info-card:hover {
+            box-shadow: var(--shadow-card);
+            border-color: #CBD5E1;
+        }
+
+        .info-icon {
+            width: 48px;
+            height: 48px;
+            background: #F0F9FF;
+            /* Biru sangat muda */
+            color: var(--primary-color);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .info-content {
+            flex: 1;
+        }
+
+        .info-label {
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 4px;
+        }
+
+        .info-value {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+
+        /* Tombol Edit Inline */
+        .btn-edit-inline {
+            background: none;
+            border: 1px solid var(--border-color);
+            color: var(--text-muted);
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .btn-edit-inline:hover {
+            background: #F0F9FF;
+            color: var(--primary-color);
+            border-color: #BAE6FD;
+        }
+    </style>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+</head>
+
+<body>
+
+    <aside class="sidebar">
+        <div class="brand">
+            <img src="logo/EduCapy.png" alt="EduCapy Logo">
+            <span class="logo-text">EduCapy</span>
+        </div>
+        <div class="nav-menu">
+            <a href="homeMurid.html" class="nav-item">Home</a>
+            <a href="pendaftaranLes.html" class="nav-item">Pendaftaran Les</a>
+            <a href="jadwalMurid.html" class="nav-item">Jadwal Saya</a>
+            <a href="#" class="nav-item active">Profil</a>
+        </div>
+        <a href="/" class="nav-item logout" id="btnLogout">Keluar Akun</a>
+    </aside>
+
+    <main class="main-content">
+        <div class="profile-container">
+
+            <div class="profile-banner">
+                <div class="profile-avatar">
+                    <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                        <circle cx="12" cy="7" r="4"></circle>
+                    </svg>
+                </div>
+                <div class="profile-header-info">
+                    <h1 id="bannerName">Memuat...</h1>
+                    <div class="role-badge">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2.5">
+                            <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
+                            <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
+                        </svg>
+                        Murid
+                    </div>
+                </div>
+            </div>
+
+            <div class="info-list">
+
+                <div class="info-card">
+                    <div class="info-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                            <line x1="16" y1="2" x2="16" y2="6"></line>
+                            <line x1="8" y1="2" x2="8" y2="6"></line>
+                            <line x1="3" y1="10" x2="21" y2="10"></line>
+                        </svg>
+                    </div>
+                    <div class="info-content">
+                        <div class="info-label">Nama Lengkap</div>
+                        <div class="info-value" id="valNama">-</div>
+                    </div>
+                </div>
+
+                <div class="info-card">
+                    <div class="info-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                            <line x1="16" y1="2" x2="16" y2="6"></line>
+                            <line x1="8" y1="2" x2="8" y2="6"></line>
+                            <line x1="3" y1="10" x2="21" y2="10"></line>
+                        </svg>
+                    </div>
+                    <div class="info-content">
+                        <div class="info-label">NISN</div>
+                        <div class="info-value" id="valNISN">-</div>
+                    </div>
+                </div>
+
+                <div class="info-card">
+                    <div class="info-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z">
+                            </path>
+                            <polyline points="22,6 12,13 2,6"></polyline>
+                        </svg>
+                    </div>
+                    <div class="info-content">
+                        <div class="info-label">Email</div>
+                        <div class="info-value" id="valEmail">-</div>
+                    </div>
+                    <button class="btn-edit-inline" onclick="editField('Email', 'Alamat Email', 'email')">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2.5">
+                            <path d="M12 20h9"></path>
+                            <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
+                        </svg>
+                        Edit
+                    </button>
+                </div>
+
+                <div class="info-card">
+                    <div class="info-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path
+                                d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z">
+                            </path>
+                        </svg>
+                    </div>
+                    <div class="info-content">
+                        <div class="info-label">No. Telepon</div>
+                        <div class="info-value" id="valNoTelp">-</div>
+                    </div>
+                    <button class="btn-edit-inline" onclick="editField('NoTelp', 'Nomor Telepon', 'text')">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2.5">
+                            <path d="M12 20h9"></path>
+                            <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
+                        </svg>
+                        Edit
+                    </button>
+                </div>
+
+                <div class="info-card">
+                    <div class="info-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                            <circle cx="12" cy="10" r="3"></circle>
+                        </svg>
+                    </div>
+                    <div class="info-content">
+                        <div class="info-label">Alamat</div>
+                        <div class="info-value" id="valAlamat">-</div>
+                    </div>
+                    <button class="btn-edit-inline" onclick="editField('Alamat', 'Alamat Domisili', 'textarea')">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2.5">
+                            <path d="M12 20h9"></path>
+                            <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
+                        </svg>
+                        Edit
+                    </button>
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const userId = localStorage.getItem('userId');
+            const userRole = localStorage.getItem('userRole');
+
+            if (!userId || userRole !== 'murid') {
+                localStorage.clear();
+                window.location.href = '/landingPage.html';
+                return;
+            }
+            loadProfil();
+        });
+
+        const customSwal = Swal.mixin({ scrollbarPadding: false, heightAuto: false, confirmButtonColor: '#005DA7', shape: 'border-radius: 12px' });
+
+        document.getElementById('btnLogout').addEventListener('click', () => {
+            localStorage.clear();
+        });
+
+        // Simpan data asli di sini agar bisa dikirim ulang ke backend saat ada 1 field yang di-update
+        let currentProfileData = {
+            Email: '',
+            NoTelp: '',
+            Alamat: ''
+        };
+
+        // FUNGSI LOAD DATA PROFIL
+        async function loadProfil() {
+            const idMurid = localStorage.getItem('userId');
+            if (!idMurid) return;
+
+            try {
+                const res = await fetch(`/api/murid/profil?idMurid=${idMurid}`);
+                const result = await res.json();
+
+                if (result.success && result.data) {
+                    const data = result.data;
+
+                    // Mengambil kata pertama dari Nama untuk ditaruh di Banner (Contoh: "Budi Santoso" -> "Pak Budi")
+                    const namaDepan = data.Nama.split(' ')[0];
+                    document.getElementById('bannerName').innerText = `${namaDepan}`;
+
+                    // Masukkan ke dalam DOM
+                    document.getElementById('valNama').innerText = data.Nama;
+                    document.getElementById('valNISN').innerText = data.NISN;
+                    document.getElementById('valEmail').innerText = data.Email;
+                    document.getElementById('valNoTelp').innerText = data.NoTelp;
+                    document.getElementById('valAlamat').innerText = data.Alamat;
+
+                    // Simpan state untuk kebutuhan update payload
+                    currentProfileData.Email = data.Email;
+                    currentProfileData.NoTelp = data.NoTelp;
+                    currentProfileData.Alamat = data.Alamat;
+                }
+            } catch (err) {
+                console.error("Gagal load profil:", err);
+            }
+        }
+
+        // Panggil fungsi saat web dimuat
+        document.addEventListener('DOMContentLoaded', loadProfil);
+
+        // FUNGSI INLINE EDIT MENGGUNAKAN SWEETALERT2
+        async function editField(fieldName, fieldLabel, inputType) {
+            // Tampilkan pop-up input
+            const { value: newValue } = await customSwal.fire({
+                title: `Ubah ${fieldLabel}`,
+                input: inputType,
+                inputValue: currentProfileData[fieldName], // Isi dengan data lama
+                showCancelButton: true,
+                confirmButtonText: 'Simpan',
+                cancelButtonText: 'Batal',
+                inputValidator: (value) => {
+                    if (!value) {
+                        return `${fieldLabel} tidak boleh kosong!`;
+                    }
+                }
+            });
+
+            // Jika user klik Simpan dan datanya berubah
+            if (newValue && newValue !== currentProfileData[fieldName]) {
+                const idMurid = localStorage.getItem('userId');
+
+                // Siapkan payload, gabungkan data lama dengan 1 data baru yang baru saja diubah
+                const payload = {
+                    idMurid: parseInt(idMurid),
+                    Email: fieldName === 'Email' ? newValue : currentProfileData.Email,
+                    NoTelp: fieldName === 'NoTelp' ? newValue : currentProfileData.NoTelp,
+                    Alamat: fieldName === 'Alamat' ? newValue : currentProfileData.Alamat
+                };
+
+                try {
+                    // Tampilkan loading spinner
+                    customSwal.fire({
+                        title: 'Menyimpan...',
+                        allowOutsideClick: false,
+                        didOpen: () => Swal.showLoading()
+                    });
+
+                    const response = await fetch('/api/murid/profil', {
+                        method: 'PUT',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload)
+                    });
+
+                    const result = await response.json();
+
+                    if (result.success) {
+                        customSwal.fire('Tersimpan!', `${fieldLabel} berhasil diperbarui.`, 'success');
+                        loadProfil(); // Panggil ulang API untuk merefresh tampilan teks
+                    } else {
+                        customSwal.fire('Gagal!', result.message, 'error');
+                    }
+                } catch (err) {
+                    customSwal.fire('Error Sistem', 'Terjadi kesalahan saat menghubungi server.', 'error');
+                }
+            }
+        }
+    </script>
+</body>
+
+</html>
