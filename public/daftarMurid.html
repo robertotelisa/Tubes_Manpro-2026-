@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daftar Murid | EduCapy</title>
+
+    <link rel="icon" href="logo/EduCapy.png" type="image/png">
+    <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg-color: #FAFAFA;
+            --surface: #FFFFFF;
+            --primary-color: #005DA7;
+            --primary-hover: #004a86;
+            --text-dark: #000000;
+            --text-muted: #64748B;
+            --border-color: #E2E8F0;
+            --gradient-primary: linear-gradient(135deg, #00C6FF 0%, #005DA7 100%);
+            --shadow-card: 0 10px 25px -5px rgba(0, 0, 0, 0.05);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Lexend', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-dark);
+            display: flex;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        .logo-text {
+            font-size: 1.5rem;
+            font-weight: 700;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .sidebar {
+            width: 260px;
+            flex-shrink: 0;
+            background-color: var(--surface);
+            border-right: 1px solid var(--border-color);
+            padding: 2.5rem 1.5rem;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: 3rem;
+            padding-left: 10px;
+        }
+
+        .brand img {
+            width: 36px;
+            height: auto;
+        }
+
+        .nav-menu {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .nav-item {
+            text-decoration: none;
+            color: var(--text-muted);
+            font-weight: 500;
+            padding: 12px 16px;
+            border-radius: 12px;
+            transition: all 0.2s ease;
+        }
+
+        .nav-item:hover {
+            background-color: #57b9fa3f;
+            color: var(--primary-hover);
+        }
+
+        .nav-item.active {
+            background-color: #57b9fa3f;
+            color: var(--primary-color);
+            font-weight: 600;
+        }
+
+        .logout {
+            margin-top: auto;
+            color: #EF4444;
+            font-weight: 600;
+        }
+
+        .logout:hover {
+            background-color: #FEF2F2;
+            color: #DC2626;
+        }
+
+        .main-content {
+            flex: 1;
+            padding: 3rem 4rem;
+            overflow-y: auto;
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end; /* Memastikan input dan judul sejajar di bawah */
+            margin-bottom: 2.5rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1.5px solid var(--border-color);
+            flex-wrap: wrap;
+            gap: 1.5rem;
+        }
+
+        .header-text h1 {
+            font-size: 2.2rem;
+            font-weight: 700;
+            margin-bottom: 0.3rem;
+            color: var(--text-dark);
+        }
+
+        .header-text .subtitle {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .search-bar-container {
+            position: relative;
+            width: 240px;
+        }
+
+        .search-input {
+            width: 100%;
+            height: 44px; /* Disamakan tinggi semua inputnya */
+            padding: 0.75rem 1rem 0.75rem 2.8rem;
+            border-radius: 12px;
+            border: 1.5px solid var(--border-color);
+            outline: none;
+            font-size: 0.9rem;
+            transition: all 0.2s ease;
+        }
+
+        .search-input:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(0, 93, 167, 0.1);
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-muted);
+            pointer-events: none;
+        }
+
+        .filter-select {
+            height: 44px;
+            padding: 0.75rem 2.5rem 0.75rem 1rem;
+            border-radius: 12px;
+            border: 1.5px solid var(--border-color);
+            background-color: var(--surface);
+            color: var(--text-dark);
+            outline: none;
+            font-size: 0.9rem;
+            appearance: none;
+            -webkit-appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 24 24' fill='none' stroke='%23555555' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' xmlns='http://www.w3.org/2000/svg'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 1rem center;
+            background-size: 16px;
+        }
+
+        .btn-clear {
+            height: 44px;
+            background: var(--surface);
+            border: 1.5px solid var(--border-color);
+            color: var(--text-muted);
+            padding: 0 1.2rem;
+            border-radius: 12px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .btn-clear:hover {
+            background-color: #FEF2F2;
+            color: #EF4444;
+            border-color: #FCA5A5;
+        }
+
+        .student-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .student-card {
+            background: var(--surface);
+            padding: 1.8rem;
+            border-radius: 20px;
+            border: 1px solid var(--border-color);
+            box-shadow: var(--shadow-card);
+            display: flex;
+            flex-direction: column;
+            gap: 1.2rem;
+        }
+
+        .student-profile-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .avatar-placeholder {
+            width: 48px;
+            height: 48px;
+            background: var(--gradient-primary);
+            color: #FFFFFF;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1.2rem;
+        }
+
+        .student-info h3 {
+            font-size: 1.15rem;
+            color: var(--text-dark);
+            margin-bottom: 2px;
+        }
+
+        .student-info p {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        .details-box {
+            background-color: var(--bg-color);
+            padding: 1rem;
+            border-radius: 12px;
+            font-size: 0.85rem;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            line-height: 1.4;
+        }
+
+        .details-item {
+            display: flex;
+            gap: 8px;
+            color: var(--text-dark);
+        }
+
+        .details-item strong {
+            color: var(--text-muted);
+            min-width: 65px;
+        }
+
+        .class-badge-container {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .class-badge-title {
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--text-muted);
+        }
+
+        .class-list {
+            font-size: 0.85rem;
+            color: var(--primary-color);
+            font-weight: 600;
+            line-height: 1.5;
+        }
+
+        .btn-whatsapp {
+            background-color: #25D366;
+            color: white;
+            text-decoration: none;
+            padding: 0.75rem;
+            border-radius: 12px;
+            text-align: center;
+            font-size: 0.9rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: background-color 0.2s ease;
+            margin-top: auto;
+        }
+
+        .btn-whatsapp:hover {
+            background-color: #1EA952;
+        }
+
+        .empty-state {
+            grid-column: 1 / -1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 5rem 2rem;
+            background: var(--bg-color);
+            border: 2px dashed var(--border-color);
+            border-radius: 16px;
+            color: var(--text-muted);
+        }
+
+        .empty-state svg {
+            margin-bottom: 1rem;
+            color: #CBD5E1;
+        }
+
+        .empty-state h3 {
+            font-size: 1.25rem;
+            color: var(--text-dark);
+            margin-bottom: 0.5rem;
+        }
+    </style>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+</head>
+
+<body>
+
+    <aside class="sidebar">
+        <div class="brand">
+            <img src="logo/EduCapy.png" alt="EduCapy Logo">
+            <span class="logo-text">EduCapy</span>
+        </div>
+
+        <div class="nav-menu">
+            <a href="homeGuru.html" class="nav-item">Home</a>
+            <a href="#" class="nav-item active">Daftar Murid</a>
+            <a href="jadwalRekan.html" class="nav-item">Jadwal Rekan Guru</a>
+            <a href="profilGuru.html" class="nav-item">Profil</a>
+        </div>
+
+        <a href="/" class="nav-item logout" id="btnLogout">Keluar Akun</a>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="header-container">
+            <div class="header-text">
+                <h1>Daftar Murid Aktif</h1>
+                <p class="subtitle">Lihat murid yang Anda ajar</p>
+            </div>
+            
+            <div class="header-actions">
+                <div class="search-bar-container">
+                    <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                    <input type="text" class="search-input" id="searchMurid" placeholder="Cari nama murid...">
+                </div>
+
+                <select id="filterJenjang" class="filter-select">
+                    <option value="">Semua Jenjang</option>
+                    <option value="SD">SD</option>
+                    <option value="SMP">SMP</option>
+                    <option value="SMA">SMA</option>
+                </select>
+
+                <button class="btn-clear" id="btnClearFilter" title="Bersihkan filter">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                    Clear
+                </button>
+            </div>
+        </header>
+
+        <div class="student-grid" id="studentContainer">
+            
+            <div class="empty-state" id="emptyStateContainer">
+                <svg width="72" height="72" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                    <circle cx="9" cy="7" r="4"></circle>
+                    <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                    <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                </svg>
+                <h3 id="emptyStateTitle">Belum ada murid terdaftar</h3>
+                <p id="emptyStateDesc">Saat ini belum ada murid yang mendaftar atau mengambil kelas di ketersediaan jadwalmu.</p>
+            </div>
+
+        </div>
+
+    </main>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+             // 🛡️ SATPAM FRONTEND: Kunci gerbang khusus untuk Guru
+            const userId = localStorage.getItem('userId');
+            const userRole = localStorage.getItem('userRole');
+            
+            if (!userId || userRole !== 'guru') {
+                localStorage.clear();
+                window.location.href = '/landingPage.html';
+                return; 
+            }
+            
+            loadDaftarMurid();
+            
+            // Pasang semua "kabel pemicu" (Event Listeners)
+            document.getElementById('searchMurid').addEventListener('input', applyStudentFilters);
+            document.getElementById('filterJenjang').addEventListener('change', applyStudentFilters);
+            
+            // Logika untuk tombol Clear Filter
+            document.getElementById('btnClearFilter').addEventListener('click', () => {
+                document.getElementById('searchMurid').value = '';
+                document.getElementById('filterJenjang').value = '';
+                applyStudentFilters(); // Reset tampilan
+            });
+        });
+
+        document.getElementById('btnLogout').addEventListener('click', () => {
+            localStorage.clear();
+        });
+
+        // Konfigurasi Global SweetAlert
+        const customSwal = Swal.mixin({
+            scrollbarPadding: false, 
+            heightAuto: false,  
+            confirmButtonColor: '#005DA7',
+            shape: 'border-radius: 12px'
+        });
+
+        // FUNGSI LOAD DATA DARI BACKEND
+        async function loadDaftarMurid() {
+            try {
+                const idGuru = localStorage.getItem('userId');
+
+                const response = await fetch(`/api/guru/murid?idGuru=${idGuru}`);
+                const result = await response.json();
+
+                const container = document.getElementById('studentContainer');
+                const emptyState = document.getElementById('emptyStateContainer');
+
+                container.innerHTML = '';
+                container.appendChild(emptyState);
+
+                if (!result.success || result.data.length === 0) {
+                    emptyState.style.display = 'flex';
+                    return;
+                }
+
+                emptyState.style.display = 'none';
+
+                result.data.forEach(murid => {
+                    // Membuat inisial nama untuk avatar bulatan (Contoh: Budi Luhur -> BL)
+                    const kata = murid.NamaMurid.split(' ');
+                    const inisial = kata[0].charAt(0) + (kata[1] ? kata[1].charAt(0) : '');
+
+                    // Format nomor WhatsApp (Mengubah 08xx menjadi 628xx jika diperlukan)
+                    let formattedPhone = murid.NoTelp;
+                    if (formattedPhone.startsWith('0')) {
+                        formattedPhone = '62' + formattedPhone.slice(1);
+                    }
+
+                    const cardHTML = `
+                        <div class="student-card">
+                            <div class="student-profile-header">
+                                <div class="avatar-placeholder">${inisial.toUpperCase()}</div>
+                                <div class="student-info">
+                                    <h3>${murid.NamaMurid}</h3>
+                                    <p>NISN: ${murid.NISN || '-'}</p>
+                                </div>
+                            </div>
+                            
+                            <div class="details-box">
+                                <div class="details-item"><strong>Email</strong>: ${murid.Email}</div>
+                                <div class="details-item"><strong>No. Telp</strong>: ${murid.NoTelp}</div>
+                                <div class="details-item"><strong>Alamat</strong>: ${murid.Alamat}</div>
+                            </div>
+
+                            <div class="class-badge-container">
+                                <div class="class-badge-title">Kelas Yang Diikuti:</div>
+                                <div class="class-list">${murid.DaftarKelas}</div>
+                            </div>
+
+                            <a href="https://wa.me/${formattedPhone}" target="_blank" class="btn-whatsapp">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
+                                Hubungi via WhatsApp
+                            </a>
+                        </div>
+                    `;
+
+                    container.innerHTML += cardHTML;
+                });
+
+            } catch (err) {
+                console.error("Gagal memuat daftar murid:", err);
+                customSwal.fire('Error', 'Gagal terhubung ke server data murid.', 'error');
+            }
+        }
+
+        // FUNGSI MULTI-FILTER (PENCARIAN NAMA + JENJANG)
+        function applyStudentFilters() {
+            const keyword = document.getElementById('searchMurid').value.toLowerCase();
+            const jenjang = document.getElementById('filterJenjang').value; // isinya bisa: "", "SD", "SMP", "SMA"
+            
+            const cards = document.querySelectorAll('#studentContainer .student-card');
+            const emptyState = document.getElementById('emptyStateContainer');
+            const emptyTitle = document.getElementById('emptyStateTitle');
+            const emptyDesc = document.getElementById('emptyStateDesc');
+
+            let matches = 0;
+
+            cards.forEach(card => {
+                // Ambil Nama Murid dari h3
+                const namaMurid = card.querySelector('.student-info h3').textContent.toLowerCase();
+                
+                // Ambil teks daftar kelas (cth: "Matematika (SMA - Senin 08:00)")
+                const classListText = card.querySelector('.class-list').textContent;
+
+                // 1. Cek apakah ada kecocokan nama
+                const matchName = namaMurid.includes(keyword);
+                
+                // 2. Cek apakah di dalam teks daftar kelas ada jenjang yang dipilih 
+                // Kita tambahkan kurung "(" biar lebih akurat, cth mencari: "(SMA"
+                const matchJenjang = jenjang === "" || classListText.includes(`(${jenjang}`);
+
+                // Murid akan tampil JIKA LULUS KEDUA FILTER
+                if (matchName && matchJenjang) {
+                    card.style.display = 'flex';
+                    matches++;
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+
+            // Logika Update Layar Kosong (Contextual Empty State)
+            if (cards.length === 0) {
+                // Biarkan teks default jika memang dari awal guru belum punya murid
+                emptyState.style.display = 'flex';
+            } else if (matches === 0) {
+                // Jika dari awal ada muridnya, tapi hasil filternya kosong
+                emptyState.style.display = 'flex';
+                emptyTitle.textContent = "Pencarian tidak ditemukan";
+                emptyDesc.textContent = "Tidak ada murid yang cocok dengan nama atau jenjang yang Anda saring.";
+            } else {
+                emptyState.style.display = 'none';
+            }
+        }
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jadwal Rekan Guru | EduCapy</title>
+
+    <link rel="icon" href="logo/EduCapy.png" type="image/png">
+    <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg-color: #FAFAFA;
+            --surface: #FFFFFF;
+            --primary-color: #005DA7;
+            --primary-hover: #004a86;
+            --text-dark: #000000;
+            --text-muted: #64748B;
+            --border-color: #E2E8F0;
+            --gradient-primary: linear-gradient(135deg, #00C6FF 0%, #005DA7 100%);
+            --shadow-card: 0 10px 25px -5px rgba(0, 0, 0, 0.05);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Lexend', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-dark);
+            display: flex;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        .logo-text {
+            font-size: 1.5rem;
+            font-weight: 700;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .sidebar {
+            width: 260px;
+            flex-shrink: 0;
+            background-color: var(--surface);
+            border-right: 1px solid var(--border-color);
+            padding: 2.5rem 1.5rem;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: 3rem;
+            padding-left: 10px;
+        }
+
+        .brand img {
+            width: 36px;
+            height: auto;
+        }
+
+        .nav-menu {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .nav-item {
+            text-decoration: none;
+            color: var(--text-muted);
+            font-weight: 500;
+            padding: 12px 16px;
+            border-radius: 12px;
+            transition: all 0.2s ease;
+        }
+
+        .nav-item:hover {
+            background-color: #57b9fa3f;
+            color: var(--primary-hover);
+        }
+
+        .nav-item.active {
+            background-color: #57b9fa3f;
+            color: var(--primary-color);
+            font-weight: 600;
+        }
+
+        .logout {
+            margin-top: auto;
+            color: #EF4444;
+            font-weight: 600;
+        }
+
+        .logout:hover {
+            background-color: #FEF2F2;
+            color: #DC2626;
+        }
+
+        .main-content {
+            flex: 1;
+            padding: 3rem 4rem;
+            overflow-y: auto;
+        }
+
+        .header {
+            margin-bottom: 2.5rem;
+        }
+
+        .header h1 {
+            font-size: 2.2rem;
+            font-weight: 700;
+        }
+
+        .action-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1.5px solid var(--border-color);
+        }
+
+        .filter-group {
+            display: flex;
+            gap: 1.5rem;
+            align-items: flex-end;
+        }
+
+        .filter-item label {
+            display: block;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            margin-bottom: 0.5rem;
+        }
+
+        .filter-item select {
+            padding: 0.75rem 3rem 0.75rem 1rem;
+            border-radius: 10px;
+            border: 1.5px solid var(--border-color);
+            background-color: var(--surface);
+            color: var(--text-dark);
+            font-family: inherit;
+            outline: none;
+            min-width: 190px;
+            height: 44px;
+            appearance: none;
+            -webkit-appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 24 24' fill='none' stroke='%23555555' stroke-width='3' stroke-linecap='round' stroke-linejoin='round' xmlns='http://www.w3.org/2000/svg'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 1rem center;
+            background-size: 16px;
+        }
+
+        .btn-clear {
+            background: var(--surface);
+            border: 1.5px solid var(--border-color);
+            color: var(--text-muted);
+            padding: 0 1.2rem;
+            border-radius: 10px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            height: 44px;
+        }
+
+        .btn-clear:hover {
+            background-color: #FEF2F2;
+            color: #EF4444;
+            border-color: #FCA5A5;
+        }
+
+        .schedule-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .card {
+            background: var(--surface);
+            padding: 1.5rem;
+            border-radius: 16px;
+            border: 1px solid var(--border-color);
+            box-shadow: var(--shadow-card);
+            position: relative;
+        }
+
+        .badge {
+            position: absolute;
+            top: 1.5rem;
+            right: 1.5rem;
+            background: var(--bg-color);
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            border: 1px solid var(--border-color);
+        }
+
+        .card h3 {
+            font-size: 1.25rem;
+            margin-bottom: 0.4rem;
+            color: var(--text-dark);
+            max-width: 75%;
+        }
+
+        .teacher-name {
+            font-size: 0.85rem;
+            color: var(--primary-color);
+            font-weight: 600;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .card-details {
+            background: var(--bg-color);
+            padding: 1rem;
+            border-radius: 10px;
+            font-size: 0.9rem;
+            line-height: 1.6;
+        }
+
+        .empty-state {
+            grid-column: 1 / -1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 5rem 2rem;
+            background: var(--bg-color);
+            border: 2px dashed var(--border-color);
+            border-radius: 16px;
+            color: var(--text-muted);
+        }
+
+        .empty-state svg {
+            margin-bottom: 1rem;
+            color: #CBD5E1;
+        }
+
+        .empty-state h3 {
+            font-size: 1.25rem;
+            color: var(--text-dark);
+            margin-bottom: 0.5rem;
+        }
+    </style>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+</head>
+
+<body>
+
+    <aside class="sidebar">
+        <div class="brand">
+            <img src="logo/EduCapy.png" alt="EduCapy Logo">
+            <span class="logo-text">EduCapy</span>
+        </div>
+
+        <div class="nav-menu">
+            <a href="homeGuru.html" class="nav-item">Home</a>
+            <a href="daftarMurid.html" class="nav-item">Daftar Murid</a>
+            <a href="#" class="nav-item active">Jadwal Rekan Guru</a>
+            <a href="profilGuru.html" class="nav-item">Profil</a>
+        </div>
+
+        <a href="/" class="nav-item logout" id="btnLogout">Keluar Akun</a>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="header">
+            <h1>Jadwal Mengajar Rekan Guru</h1>
+        </header>
+
+        <div class="action-bar">
+            <div class="filter-group">
+                <div class="filter-item">
+                    <label>Mata Pelajaran</label>
+                    <select id="filterMapel">
+                        <option value="">Pilih Mata Pelajaran</option>
+                    </select>
+                </div>
+                <div class="filter-item">
+                    <label>Jenjang</label>
+                    <select id="filterJenjang">
+                        <option value="">Pilih Jenjang</option>
+                        <option value="SD">SD</option>
+                        <option value="SMP">SMP</option>
+                        <option value="SMA">SMA</option>
+                    </select>
+                </div>
+
+                <button class="btn-clear" id="btnClearFilter" title="Bersihkan semua filter">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                    Clear
+                </button>
+            </div>
+        </div>
+
+        <div class="schedule-grid" id="scheduleContainer">
+
+            <div class="empty-state" id="emptyStateContainer">
+                <svg width="72" height="72" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                    <line x1="16" y1="2" x2="16" y2="6"></line>
+                    <line x1="8" y1="2" x2="8" y2="6"></line>
+                    <line x1="3" y1="10" x2="21" y2="10"></line>
+                </svg>
+                <h3 id="emptyStateTitle">Belum ada jadwal rekan guru</h3>
+                <p id="emptyStateDesc">Tidak ada rekan guru lain yang menambahkan ketersediaan mengajar saat ini.</p>
+            </div>
+
+        </div>
+
+    </main>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+             // 🛡️ SATPAM FRONTEND: Kunci gerbang khusus untuk Guru
+            const userId = localStorage.getItem('userId');
+            const userRole = localStorage.getItem('userRole');
+            
+            if (!userId || userRole !== 'guru') {
+                localStorage.clear();
+                window.location.href = '/landingPage.html';
+                return; 
+            }
+            
+            loadMapelDropdowns();
+            loadJadwalRekan();
+
+            // Pasang trigger filter
+            filterMapelEl.addEventListener('change', applyFiltersRekan);
+            filterJenjangEl.addEventListener('change', applyFiltersRekan);
+
+            // Logika tombol clear filter
+            document.getElementById('btnClearFilter').addEventListener('click', () => {
+                filterMapelEl.value = '';
+                filterJenjangEl.value = '';
+                applyFiltersRekan();
+            });
+        });
+        
+        document.getElementById('btnLogout').addEventListener('click', () => {
+            localStorage.clear();
+        });
+
+        const filterMapelEl = document.getElementById('filterMapel');
+        const filterJenjangEl = document.getElementById('filterJenjang');
+
+        // 1. LOAD DROPDOWN MAPEL
+        async function loadMapelDropdowns() {
+            try {
+                const res = await fetch('/api/mapel');
+                const data = await res.json();
+                data.forEach(item => {
+                    filterMapelEl.innerHTML += `<option value="${item.idMapel}">${item.Nama_Mapel}</option>`;
+                });
+            } catch (err) {
+                console.log("Gagal memuat dropdown mapel.");
+            }
+        }
+
+        // 2. FETCH DATA JADWAL DARI BACKEND
+        async function loadJadwalRekan() {
+            const idGuru = localStorage.getItem('userId');
+
+            try {
+                const response = await fetch(`/api/jadwal/rekan?idGuru=${idGuru}`);
+                const result = await response.json();
+
+                const container = document.getElementById('scheduleContainer');
+                const emptyState = document.getElementById('emptyStateContainer');
+
+                container.innerHTML = '';
+                container.appendChild(emptyState);
+
+                if (!result.success || result.data.length === 0) {
+                    emptyState.style.display = 'flex';
+                    return;
+                }
+
+                emptyState.style.display = 'none';
+
+                result.data.forEach(jadwal => {
+                    const cardHTML = `
+                        <div class="card" data-mapel="${jadwal.idMapel}" data-jenjang="${jadwal.Jenjang}">
+                            <div class="badge">${jadwal.Jenjang}</div>
+                            <h3>${jadwal.Nama_Mapel}</h3>
+                            <div class="teacher-name">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+                                ${jadwal.NamaGuru}
+                            </div>
+                            <div class="card-details">
+                                <strong>📅 ${jadwal.Hari}</strong> <br> 
+                                ⏰ ${jadwal.Jam_Mulai} - ${jadwal.Jam_Akhir}
+                            </div>
+                        </div>
+                    `;
+                    container.innerHTML += cardHTML;
+                });
+
+                applyFiltersRekan();
+
+            } catch (err) {
+                console.error("Gagal load jadwal rekan:", err);
+            }
+        }
+
+        // 3. LOGIKA MASTER MULTI-FILTER FRONTEND
+        function applyFiltersRekan() {
+            const selectedMapel = filterMapelEl.value;
+            const selectedJenjang = filterJenjangEl.value;
+
+            const cards = document.querySelectorAll('#scheduleContainer .card');
+            const emptyState = document.getElementById('emptyStateContainer');
+            const emptyTitle = document.getElementById('emptyStateTitle');
+            const emptyDesc = document.getElementById('emptyStateDesc');
+
+            if (cards.length === 0) {
+                emptyState.style.display = 'flex';
+                return;
+            }
+
+            let visibleCount = 0;
+
+            cards.forEach(card => {
+                const cardMapel = card.getAttribute('data-mapel');
+                const cardJenjang = card.getAttribute('data-jenjang');
+
+                const matchMapel = (selectedMapel === '' || selectedMapel === cardMapel);
+                const matchJenjang = (selectedJenjang === '' || selectedJenjang === cardJenjang);
+
+                if (matchMapel && matchJenjang) {
+                    card.style.display = 'block';
+                    visibleCount++;
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+
+            // Tampilkan contextual empty state jika hasil pencarian kosong
+            if (visibleCount === 0) {
+                emptyState.style.display = 'flex';
+                emptyTitle.textContent = "Jadwal tidak ditemukan";
+                emptyDesc.textContent = "Tidak ada ketersediaan jadwal rekan guru yang cocok dengan kriteria filter Anda.";
+            } else {
+                emptyState.style.display = 'none';
+            }
+        }
+    </script>
+</body>
+
+</html>
