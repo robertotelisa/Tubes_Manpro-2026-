@@ -7,13 +7,13 @@ const config = {
     user: process.env.DB_USER,
     password: process.env.DB_PASSWORD,
     options: {
-        encrypt: true, 
+        encrypt: false, 
         trustServerCertificate: true 
     }
 };
 
 async function testConnection() {
-    console.log("⏳ Sedang mencoba mengetuk pintu Azure...");
+    console.log("⏳ Sedang mencoba mengetuk pintu SSMS...");
     try {
         const pool = await sql.connect(config);
         console.log(`✅ Hore! Pintu terbuka. Berhasil masuk ke database: ${pool.config.database}`);
